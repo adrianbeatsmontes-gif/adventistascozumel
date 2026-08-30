@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iglesia Adventista del Séptimo Día | Distrito Cozumel</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* Pulso sutil y contenido hacia los bordes */
+    @keyframes subtlePulse {
+      0% {
+        transform: scale(1);
+        opacity: 0.55;
+      }
+      70% {
+        transform: scale(1.08);
+        opacity: 0;
+      }
+      100% {
+        transform: scale(1.08);
+        opacity: 0;
+      }
+    }
+    .pulse-subtle {
+      animation: subtlePulse 2.2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+    }
+  </style>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              navy: '#0f172a',
+              blue: '#1e3a8a',
+              accent: '#f59e0b',
+              accentHover: '#d97706',
+              lightBg: '#f8fafc',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+
+  <!-- Audio Element Oculto para Transmisión de Radio -->
+  <audio id="radioPlayer" src="https://cloudstream2036.conectarhosting.com:8048/stream" preload="none"></audio>
+
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur shadow-sm border-b border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-24 py-2">
+        
+        <a href="#" class="flex items-center">
+          <img 
+            src="distrito-de-cozumel-logo-iasd.png" 
+            alt="Iglesia Adventista del Séptimo Día - Distrito de Cozumel" 
+            class="h-16 md:h-20 w-auto object-contain py-1"
+          >
+        </a>
+
+        <nav class="hidden md:flex items-center gap-10 font-semibold text-base lg:text-lg text-slate-800 tracking-wide">
+          <a href="#inicio" class="hover:text-brand-blue hover:scale-105 transition-all duration-150">Inicio</a>
+          <a href="#nosotros" class="hover:text-brand-blue hover:scale-105 transition-all duration-150">Nosotros</a>
+          <a href="#iglesias" class="hover:text-brand-blue hover:scale-105 transition-all duration-150">Iglesias</a>
+          <a href="#recursos" class="hover:text-brand-blue hover:scale-105 transition-all duration-150">Recursos</a>
+          <a href="#noticias" class="hover:text-brand-blue hover:scale-105 transition-all duration-150">Noticias</a>
+        </nav>
+
+        <!-- Botones Multimedia: Radio + HopeChannel TV -->
+        <div class="hidden md:flex items-center gap-4">
+          
+          <!-- Botón Radio Esperanza MX -->
+          <div class="relative flex items-center justify-center">
+            <span class="absolute inset-0 rounded-full pulse-subtle pointer-events-none" style="background-color: #1D4A8B;"></span>
+            <button 
+              id="radioBtn" 
+              onclick="toggleRadio()" 
+              class="relative z-10 inline-flex items-center gap-2.5 text-white text-xs uppercase tracking-wider font-bold py-3 px-6 rounded-full shadow-md hover:brightness-110 active:scale-95 transition-all duration-200"
+              style="background-color: #1D4A8B;"
+            >
+              <i id="radioIcon" class="fa-solid fa-play text-xs"></i>
+              <span id="radioText">Radio Esperanza MX</span>
+            </button>
+          </div>
+
+          <!-- Botón HopeChannel TV -->
+          <div class="relative flex items-center justify-center">
+            <span class="absolute inset-0 rounded-full pulse-subtle pointer-events-none" style="background-color: #FFD400;"></span>
+            <a 
+              href="https://hopechannelinteramerica.org/streaming" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="relative z-10 inline-flex items-center gap-2.5 text-xs uppercase tracking-wider font-bold py-3 px-6 rounded-full shadow-md hover:brightness-95 active:scale-95 transition-all duration-200"
+              style="background-color: #FFD400; color: #1D4A8B;"
+            >
+              <i class="fa-solid fa-tv text-xs"></i>
+              <span>HopeChannel TV</span>
+            </a>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <section id="inicio" class="relative bg-slate-900 text-white min-h-[580px] lg:min-h-[640px] flex items-center overflow-hidden">
+    
+    <img 
+      src="port-of-san-miguel-de-cozumel.jpg" 
+      alt="San Miguel de Cozumel" 
+      class="absolute inset-0 w-full h-full object-cover object-center"
+    >
+
+    <div class="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-900/75 to-slate-950/50"></div>
+    
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 grid lg:grid-cols-12 gap-12 items-center">
+      
+      <div class="lg:col-span-7 space-y-6">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1 bg-brand-blue/80 border border-blue-400/40 text-blue-100 text-xs font-semibold uppercase tracking-widest rounded-full backdrop-blur-sm">
+          <i class="fa-solid fa-location-dot text-amber-400"></i> Isla de Cozumel
+        </span>
+        
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight drop-shadow-md">
+          La Biblia nos inspira <br>
+          <span class="text-brand-accent">cada día.</span>
+        </h1>
+        
+        <p class="text-lg text-slate-200 max-w-xl leading-relaxed drop-shadow-sm">
+          ¡Queremos que la descubras con nosotros! Una comunidad de fe y esperanza para las familias de Cozumel y quienes nos visitan.
+        </p>
+        
+        <div class="flex flex-wrap gap-4 pt-2">
+          <a href="#iglesias" class="bg-brand-accent hover:bg-brand-accentHover text-slate-950 font-bold px-7 py-3.5 rounded-lg shadow-lg shadow-black/30 transition duration-200 flex items-center gap-2">
+            <span>Ubicación y Horarios</span>
+            <i class="fa-solid fa-arrow-right text-xs"></i>
+          </a>
+          <a href="#recursos" class="bg-white/15 hover:bg-white/25 border border-white/30 text-white font-semibold px-6 py-3.5 rounded-lg backdrop-blur-md transition duration-200">
+            Ver Recursos
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="w-full rounded-2xl bg-slate-900/80 backdrop-blur-md p-8 border border-white/20 shadow-2xl space-y-4">
+          <div class="flex items-center justify-between border-b border-white/10 pb-4">
+            <div>
+              <span class="text-xs uppercase text-amber-400 font-bold tracking-wider">Culto Sabático</span>
+              <h3 class="text-xl font-bold text-white">Horarios de Reunión</h3>
+            </div>
+            <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-amber-400">
+              <i class="fa-regular fa-clock"></i>
+            </div>
+          </div>
+
+          <div class="space-y-3 text-sm">
+            <div class="flex justify-between items-center text-slate-200">
+              <span class="font-medium">Escuela Sabática</span>
+              <span class="font-bold text-amber-400">09:00 AM</span>
+            </div>
+            <div class="flex justify-between items-center text-slate-200">
+              <span class="font-medium">Culto Divino</span>
+              <span class="font-bold text-amber-400">10:45 AM</span>
+            </div>
+            <div class="flex justify-between items-center text-slate-200">
+              <span class="font-medium">Sociedad de Jóvenes</span>
+              <span class="font-bold text-amber-400">05:00 PM</span>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-white/10">
+            <a href="#iglesias" class="text-xs font-semibold text-slate-300 hover:text-white flex items-center justify-between group">
+              <span>Selecciona una iglesia del distrito</span>
+              <i class="fa-solid fa-chevron-right text-[10px] group-hover:translate-x-1 transition-transform"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= SECCIÓN: IDENTIDAD / NOSOTROS (FONDO PARALLAX) ================= -->
+  <section 
+    id="nosotros" 
+    class="relative py-28 border-b border-slate-200 overflow-hidden bg-fixed bg-cover bg-center"
+    style="background-image: url('IMG_4493.JPG.jpg');"
+  >
+    <!-- Capa de Contraste Suave -->
+    <div class="absolute inset-0 bg-white/60 bg-gradient-to-r from-white/85 via-white/60 to-white/75 backdrop-blur-[1px]"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        
+        <!-- Columna de Texto -->
+        <div class="lg:col-span-6 space-y-6 text-left">
+          <p class="text-lg md:text-xl font-bold text-brand-blue tracking-wide drop-shadow-sm">
+            Los adventistas de cozumel somos parte de
+          </p>
+          
+          <h2 class="text-4xl sm:text-5xl lg:text-6xl font-black text-brand-navy tracking-tight leading-tight drop-shadow-sm">
+            ¡Una gran familia!
+          </h2>
+          
+          <p class="text-base sm:text-lg text-slate-800 leading-relaxed font-semibold drop-shadow-sm">
+            La Iglesia Adventista del Séptimo Día, con más de 21 millones de miembros en todo el mundo, es una organización cristiana reconocida oficialmente que cree en la Biblia la cual es la base de su fe y esperanza.
+          </p>
+          
+          <div class="pt-2">
+            <a 
+              href="https://interamerica.org/es/acerca-de-asd/" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="inline-block font-extrabold text-white uppercase tracking-wider py-4 px-8 rounded-lg shadow-lg hover:brightness-95 hover:shadow-xl transition-all duration-200"
+              style="background-color: #ffa92d;"
+            >
+              CONOCE MÁS SOBRE NOSOTROS
+            </a>
+          </div>
+        </div>
+
+        <!-- Columna de Fotos Solapadas Fijas -->
+        <div class="lg:col-span-6 flex justify-center lg:justify-end">
+          <div class="relative w-full max-w-md sm:max-w-lg h-[460px] sm:h-[500px]">
+            
+            <!-- Foto 1 (pagina3@150x-100.jpg) - Fondo Izquierda -->
+            <div class="absolute top-0 left-0 w-3/5 h-[340px] sm:h-[370px] rounded-2xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.28)] border-4 border-white bg-slate-100 z-10">
+              <img 
+                src="pagina3@150x-100.jpg" 
+                alt="Comunidad Iglesia Adventista" 
+                class="w-full h-full object-cover object-top block"
+              >
+            </div>
+
+            <!-- Foto 2 (pagina2@150x-100.jpg) - Encima Derecha -->
+            <div class="absolute bottom-2 right-0 w-3/5 h-[340px] sm:h-[370px] rounded-2xl overflow-hidden shadow-[0_25px_60px_rgba(0,0,0,0.32)] border-4 border-white bg-slate-100 z-20">
+              <img 
+                src="pagina2@150x-100.jpg" 
+                alt="Bautismo Iglesia Adventista" 
+                class="w-full h-full object-cover object-top block"
+              >
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SECCIÓN: IGLESIAS ================= -->
+  <section id="iglesias" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-4xl mx-auto mb-16 space-y-3">
+      <span class="inline-block text-xs uppercase tracking-widest font-extrabold text-brand-blue bg-blue-50 border border-blue-200/60 px-4 py-1.5 rounded-full shadow-sm">
+        Distrito Cozumel
+      </span>
+      <h2 class="text-4xl sm:text-5xl lg:text-6xl font-black text-brand-navy tracking-tight leading-tight">
+        Queremos conocerte
+      </h2>
+      <p class="text-xl sm:text-2xl font-bold text-brand-blue tracking-wide">
+        Iglesias del Distrito
+      </p>
+      <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed pt-1">
+        Encuentra la congregación más cercana a ti.
+      </p>
+    </div>
+
+    <!-- Cuadrícula de 6 Iglesias -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      
+      <!-- 1. Iglesia Central -->
+      <div class="bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow border border-slate-200 overflow-hidden flex flex-col justify-between">
+        <div class="p-6">
+          <div class="w-11 h-11 rounded-lg bg-blue-50 text-brand-blue flex items-center justify-center font-bold text-xl mb-4">
+            <i class="fa-solid fa-location-dot"></i>
+          </div>
+          <h3 class="text-xl font-bold text-brand-navy mb-2">Iglesia Central</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            10 av. sur entra 3 y 5 sur col. centro.
+          </p>
+        </div>
+        <div class="p-6 pt-0">
+          <a href="https://maps.app.goo.gl/CrHLKiJvjd9jmVik7" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-brand-blue hover:text-blue-800 flex items-center justify-between border-t border-slate-100 pt-4">
+            <span>Ver mapa y cómo llegar</span>
+            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- 2. Iglesia Ocho -->
+      <div class="bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow border border-slate-200 overflow-hidden flex flex-col justify-between">
+        <div class="p-6">
+          <div class="w-11 h-11 rounded-lg bg-blue-50 text-brand-blue flex items-center justify-center font-bold text-xl mb-4">
+            <i class="fa-solid fa-location-dot"></i>
+          </div>
+          <h3 class="text-xl font-bold text-brand-navy mb-2">Iglesia Ocho</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Calle 8 norte entre 20 y 25 av. colonia centro.
+          </p>
+        </div>
+        <div class="p-6 pt-0">
+          <a href="https://maps.app.goo.gl/Sxa9pprfvgUB1yyQ6" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-brand-blue hover:text-blue-800 flex items-center justify-between border-t border-slate-100 pt-4">
+            <span>Ver mapa y cómo llegar</span>
+            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- 3. Iglesia Ochenta -->
+      <div class="bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow border border-slate-200 overflow-hidden flex flex-col justify-between">
+        <div class="p-6">
+          <div class="w-11 h-11 rounded-lg bg-blue-50 text-brand-blue flex items-center justify-center font-bold text-xl mb-4">
+            <i class="fa-solid fa-location-dot"></i>
+          </div>
+          <h3 class="text-xl font-bold text-brand-navy mb-2">Iglesia Ochenta</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            80 av. entre 14 y 16 col. Emiliano Zapata.
+          </p>
+        </div>
+        <div class="p-6 pt-0">
+          <a href="https://maps.app.goo.gl/XpjaCA3pSqWxE2Qo8" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-brand-blue hover:text-blue-800 flex items-center justify-between border-t border-slate-100 pt-4">
+            <span>Ver mapa y cómo llegar</span>
+            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- 4. Iglesia San Gervasio -->
+      <div class="bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow border border-slate-200 overflow-hidden flex flex-col justify-between">
+        <div class="p-6">
+          <div class="w-11 h-11 rounded-lg bg-blue-50 text-brand-blue flex items-center justify-center font-bold text-xl mb-4">
+            <i class="fa-solid fa-location-dot"></i>
+          </div>
+          <h3 class="text-xl font-bold text-brand-navy mb-2">Iglesia San Gervasio</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            85 av. sur bis entre 5 y Morelos.
+          </p>
+        </div>
+        <div class="p-6 pt-0">
+          <a href="https://maps.app.goo.gl/zJtWFryW7QwbStd29" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-brand-blue hover:text-blue-800 flex items-center justify-between border-t border-slate-100 pt-4">
+            <span>Ver mapa y cómo llegar</span>
+            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- 5. Iglesia Nueva Jerusalén -->
+      <div class="bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow border border-slate-200 overflow-hidden flex flex-col justify-between">
+        <div class="p-6">
+          <div class="w-11 h-11 rounded-lg bg-blue-50 text-brand-blue flex items-center justify-center font-bold text-xl mb-4">
+            <i class="fa-solid fa-location-dot"></i>
+          </div>
+          <h3 class="text-xl font-bold text-brand-navy mb-2">Iglesia Nueva Jerusalén</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Carretera transversal km 5.5.
+          </p>
+        </div>
+        <div class="p-6 pt-0">
+          <a href="https://maps.app.goo.gl/UJE9QK2GkaqrZpox5" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-brand-blue hover:text-blue-800 flex items-center justify-between border-t border-slate-100 pt-4">
+            <span>Ver mapa y cómo llegar</span>
+            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- 6. Iglesia Maranatha -->
+      <div class="bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow border border-slate-200 overflow-hidden flex flex-col justify-between">
+        <div class="p-6">
+          <div class="w-11 h-11 rounded-lg bg-blue-50 text-brand-blue flex items-center justify-center font-bold text-xl mb-4">
+            <i class="fa-solid fa-location-dot"></i>
+          </div>
+          <h3 class="text-xl font-bold text-brand-navy mb-2">Iglesia Maranatha</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Calle 33 entre 25 y 25 bis. colonia paraíso.
+          </p>
+        </div>
+        <div class="p-6 pt-0">
+          <a href="https://maps.app.goo.gl/jysEY8LTFfEHHUJc7" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-brand-blue hover:text-blue-800 flex items-center justify-between border-t border-slate-100 pt-4">
+            <span>Ver mapa y cómo llegar</span>
+            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= SECCIÓN: RECURSOS ================= -->
+  <section id="recursos" class="bg-slate-100 py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+        <div>
+          <span class="text-brand-blue font-bold text-xs uppercase tracking-widest">Materiales de Crecimiento</span>
+          <h2 class="text-3xl font-extrabold text-brand-navy mt-1">Recursos Departamentales</h2>
+        </div>
+        <a href="#" class="text-sm font-semibold text-brand-blue hover:underline mt-4 md:mt-0 flex items-center gap-1">
+          Ver todos los recursos <i class="fa-solid fa-arrow-right text-xs"></i>
+        </a>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="bg-white p-6 rounded-xl border border-slate-200 hover:border-brand-blue transition duration-200">
+          <span class="text-2xl font-black text-slate-300">01</span>
+          <h4 class="text-lg font-bold text-slate-900 mt-2 mb-1">Guía de Estudio Bíblico</h4>
+          <p class="text-xs text-slate-500 mb-4">Lección de Escuela Sabática para Adultos, Jóvenes y Niños.</p>
+          <a href="#" class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-blue hover:underline uppercase tracking-wide">
+            Descargar Folleto <i class="fa-solid fa-download"></i>
+          </a>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl border border-slate-200 hover:border-brand-blue transition duration-200">
+          <span class="text-2xl font-black text-slate-300">02</span>
+          <h4 class="text-lg font-bold text-slate-900 mt-2 mb-1">Club de Conquistadores</h4>
+          <p class="text-xs text-slate-500 mb-4">Manuales de especialidades, cuadernillos de clase y eventos.</p>
+          <a href="#" class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-blue hover:underline uppercase tracking-wide">
+            Ver Materiales <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl border border-slate-200 hover:border-brand-blue transition duration-200">
+          <span class="text-2xl font-black text-slate-300">03</span>
+          <h4 class="text-lg font-bold text-slate-900 mt-2 mb-1">Ministerio Personal</h4>
+          <p class="text-xs text-slate-500 mb-4">Guías de evangelismo y estudios bíblicos para compartir.</p>
+          <a href="#" class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-blue hover:underline uppercase tracking-wide">
+            Acceder <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= BANNER MULTIMEDIA ================= -->
+  <section id="multimedia" class="py-16 bg-gradient-to-r from-brand-navy to-slate-900 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-8">
+        <span class="text-red-400 font-bold text-xs uppercase tracking-widest">En Vivo y Sermones</span>
+        <h2 class="text-2xl sm:text-3xl font-bold mt-1">Conéctate con nuestra transmisión sabática</h2>
+        <p class="text-slate-300 text-sm mt-2 max-w-xl">
+          Si te encuentras lejos o estás de visita, sigue nuestros servicios de culto y programas especiales directamente en línea.
+        </p>
+      </div>
+      <div class="lg:col-span-4 flex flex-wrap gap-4 lg:justify-end">
+        <a href="https://youtube.com" target="_blank" class="bg-red-600 hover:bg-red-700 text-white font-semibold text-sm px-6 py-3 rounded-lg flex items-center gap-2 transition shadow">
+          <i class="fa-brands fa-youtube"></i> Canal de YouTube
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= NOTICIAS Y ACTIVIDADES ================= -->
+  <section id="noticias" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto mb-14">
+      <span class="text-brand-blue font-bold text-xs uppercase tracking-widest">Avisos y Eventos</span>
+      <h2 class="text-3xl font-extrabold text-brand-navy mt-1">Actividades del Distrito</h2>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8">
+      <article class="bg-white rounded-xl border border-slate-200 overflow-hidden flex flex-col">
+        <div class="h-44 bg-slate-200 flex items-center justify-center text-slate-400">
+          <i class="fa-regular fa-image text-3xl"></i>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <span class="text-xs font-semibold text-slate-400 mb-2">Evento Distrital</span>
+          <h3 class="font-bold text-slate-800 text-lg mb-2">Campamento Distrital de Jóvenes</h3>
+          <p class="text-slate-600 text-sm flex-grow">Preparativos y detalles para el próximo encuentro de liderazgo y juventud.</p>
+          <a href="#" class="text-xs font-bold text-brand-blue hover:underline mt-4 uppercase">Leer más →</a>
+        </div>
+      </article>
+
+      <article class="bg-white rounded-xl border border-slate-200 overflow-hidden flex flex-col">
+        <div class="h-44 bg-slate-200 flex items-center justify-center text-slate-400">
+          <i class="fa-regular fa-image text-3xl"></i>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <span class="text-xs font-semibold text-slate-400 mb-2">Comunidad</span>
+          <h3 class="font-bold text-slate-800 text-lg mb-2">Jornada de Salud y Acción Solidaria</h3>
+          <p class="text-slate-600 text-sm flex-grow">Atención médica gratuita y brigadas comunitarias en colonias de la isla.</p>
+          <a href="#" class="text-xs font-bold text-brand-blue hover:underline mt-4 uppercase">Leer más →</a>
+        </div>
+      </article>
+
+      <article class="bg-white rounded-xl border border-slate-200 overflow-hidden flex flex-col">
+        <div class="h-44 bg-slate-200 flex items-center justify-center text-slate-400">
+          <i class="fa-regular fa-image text-3xl"></i>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <span class="text-xs font-semibold text-slate-400 mb-2">Capacitación</span>
+          <h3 class="font-bold text-slate-800 text-lg mb-2">Seminario de Mayordomía y Familia</h3>
+          <p class="text-slate-600 text-sm flex-grow">Capacitación para directores y familias del distrito en la Iglesia Central.</p>
+          <a href="#" class="text-xs font-bold text-brand-blue hover:underline mt-4 uppercase">Leer más →</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= BANNER WHATSAPP ================= -->
+  <section class="bg-emerald-600 text-white py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="space-y-1 text-center md:text-left">
+        <h3 class="text-2xl font-bold">Canal Informativo en WhatsApp</h3>
+        <p class="text-emerald-100 text-sm">Recibe avisos oficiales, boletines y transmisiones del distrito.</p>
+      </div>
+      <a href="https://chat.whatsapp.com" target="_blank" class="bg-white text-emerald-800 hover:bg-emerald-50 font-bold px-6 py-3 rounded-lg shadow transition flex items-center gap-2 text-sm whitespace-nowrap">
+        <i class="fa-brands fa-whatsapp text-lg"></i> Unirme al Canal
+      </a>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="bg-slate-900 text-slate-400 text-sm py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-10">
+      
+      <div class="space-y-4">
+        <h4 class="text-white font-bold text-base">Distrito Adventista Cozumel</h4>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Perteneciente a la Iglesia Adventista del Séptimo Día. Proclamando el evangelio eterno de salvación en toda la isla.
+        </p>
+      </div>
+
+      <div class="space-y-3">
+        <h4 class="text-white font-bold text-base">Enlaces Rápidos</h4>
+        <ul class="space-y-2 text-xs">
+          <li><a href="#inicio" class="hover:text-white transition">Inicio</a></li>
+          <li><a href="#nosotros" class="hover:text-white transition">Nosotros</a></li>
+          <li><a href="#iglesias" class="hover:text-white transition">Nuestras Iglesias</a></li>
+          <li><a href="#recursos" class="hover:text-white transition">Materiales y Guías</a></li>
+          <li><a href="https://adventistas.org" target="_blank" class="hover:text-white transition">Portal Adventista Oficial</a></li>
+        </ul>
+      </div>
+
+      <!-- Sección Contáctanos Actualizada con Redes Sociales Circulares -->
+      <div class="space-y-4">
+        <h4 class="text-white font-bold text-base">Contáctanos</h4>
+        <p class="text-xs text-slate-400">Cozumel, Quintana Roo, México</p>
+        <p class="text-xs text-slate-400">
+          <a href="mailto:adventistascozumel@gmail.com" class="hover:text-white transition flex items-center gap-2">
+            <i class="fa-regular fa-envelope"></i> adventistascozumel@gmail.com
+          </a>
+        </p>
+
+        <!-- Redes Sociales Circulares -->
+        <div class="flex items-center gap-3 pt-2">
+          <!-- Facebook -->
+          <a 
+            href="https://www.facebook.com/AdventistasCozumel" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            aria-label="Facebook Distrito Cozumel"
+            class="w-9 h-9 rounded-full bg-slate-800 hover:bg-[#1877F2] text-slate-300 hover:text-white flex items-center justify-center transition-all duration-200 shadow hover:scale-110"
+          >
+            <i class="fa-brands fa-facebook-f text-sm"></i>
+          </a>
+
+          <!-- Instagram -->
+          <a 
+            href="https://www.instagram.com/iasd_czm" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            aria-label="Instagram Distrito Cozumel"
+            class="w-9 h-9 rounded-full bg-slate-800 hover:bg-gradient-to-tr hover:from-amber-500 hover:via-pink-500 hover:to-purple-600 text-slate-300 hover:text-white flex items-center justify-center transition-all duration-200 shadow hover:scale-110"
+          >
+            <i class="fa-brands fa-instagram text-sm"></i>
+          </a>
+
+          <!-- TikTok -->
+          <a 
+            href="https://www.tiktok.com/@iasd_czm" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            aria-label="TikTok Distrito Cozumel"
+            class="w-9 h-9 rounded-full bg-slate-800 hover:bg-black text-slate-300 hover:text-white flex items-center justify-center transition-all duration-200 shadow hover:scale-110 border border-slate-700 hover:border-slate-600"
+          >
+            <i class="fa-brands fa-tiktok text-sm"></i>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-6 border-t border-slate-800 text-center text-xs text-slate-500">
+      <p>© 2026 Iglesia Adventista del Séptimo Día - Distrito Cozumel. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Script para Control del Reproductor de Radio -->
+  <script>
+    const radioPlayer = document.getElementById('radioPlayer');
+    const radioIcon = document.getElementById('radioIcon');
+    const radioText = document.getElementById('radioText');
+
+    function toggleRadio() {
+      if (radioPlayer.paused) {
+        radioPlayer.play().then(() => {
+          radioIcon.className = 'fa-solid fa-pause text-xs';
+          radioText.innerText = 'Pausar Radio';
+        }).catch(err => {
+          console.error('Error al reproducir el stream:', err);
+        });
+      } else {
+        radioPlayer.pause();
+        radioIcon.className = 'fa-solid fa-play text-xs';
+        radioText.innerText = 'Radio Esperanza MX';
+      }
+    }
+  </script>
+
+</body>
+</html>
